@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propose Day 💍 Munu ❤ Qalb</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#fff1f5,#ffe4e6);
+  overflow:hidden;
+  text-align:center;
+}
+
+.heart{
+  position:absolute;
+  width:20px;height:20px;
+  background:#e11d48;
+  transform:rotate(45deg);
+  animation:float 8s linear infinite;
+  opacity:.25;
+}
+.heart:before,.heart:after{
+  content:'';
+  width:20px;height:20px;
+  background:#e11d48;
+  position:absolute;
+  border-radius:50%;
+}
+.heart:before{left:-10px;}
+.heart:after{top:-10px;}
+
+@keyframes float{
+  from{top:110%;}
+  to{top:-20%;}
+}
+
+.rose{
+  position:absolute;
+  font-size:24px;
+  animation:fall 10s linear infinite;
+  opacity:.6;
+}
+@keyframes fall{
+  from{top:-10%;}
+  to{top:110%;}
+}
+
+.card{
+  background:white;
+  margin:60px auto;
+  padding:30px;
+  max-width:360px;
+  border-radius:24px;
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+  position:relative;
+  z-index:2;
+}
+
+h1{
+  color:#e11d48;
+  margin-bottom:10px;
+}
+.sub{
+  color:#555;
+}
+
+.names{
+  font-size:20px;
+  font-weight:800;
+  color:#9f1239;
+  margin:10px 0;
+}
+
+.rings{
+  font-size:26px;
+  margin:10px 0;
+}
+
+button{
+  padding:12px 18px;
+  font-size:16px;
+  border:none;
+  border-radius:14px;
+  margin:10px;
+  cursor:pointer;
+  font-weight:700;
+}
+
+.yes{
+  background:#e11d48;
+  color:white;
+}
+
+.no{
+  background:#eee;
+  position:relative;
+}
+
+#message{
+  margin-top:15px;
+  font-size:16px;
+  color:#374151;
+  display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Hearts -->
+<script>
+for(let i=0;i<25;i++){
+  let h=document.createElement('div');
+  h.className='heart';
+  h.style.left=Math.random()*100+'vw';
+  h.style.animationDuration=6+Math.random()*6+'s';
+  document.body.appendChild(h);
+}
+for(let i=0;i<15;i++){
+  let r=document.createElement('div');
+  r.className='rose';
+  r.innerHTML='🌹';
+  r.style.left=Math.random()*100+'vw';
+  r.style.animationDuration=6+Math.random()*8+'s';
+  document.body.appendChild(r);
+}
+</script>
+
+<div class="card">
+  <h1>Happy Propose Day 💍</h1>
+  <p class="sub">From my heart… to yours ❤️</p>
+
+  <div class="names">Munu ❤ Qalb</div>
+  <div class="rings">💍✨💍</div>
+
+  <p>
+    Qalb, every day with you feels like love renewed.<br>
+    Today, on Propose Day, I ask you again…
+  </p>
+
+  <h2 style="color:#e11d48;">Will you be mine forever?</h2>
+
+  <button class="yes" onclick="accept()">Yes 💖</button>
+  <button class="no" id="noBtn">No 🙈</button>
+
+  <p id="message">
+    You are my heart, my home, my forever Valentine.  
+    I promise to choose you — today, tomorrow, always.  
+    <br><br>
+    💞 Yours forever, Munu 💞
+  </p>
+</div>
+
+<script>
+function accept(){
+  document.getElementById("message").style.display="block";
+  document.querySelector(".yes").innerText="SHE SAID YES 💍💖";
+  document.getElementById("noBtn").style.display="none";
+}
+
+const noBtn=document.getElementById("noBtn");
+function run(){
+  noBtn.style.left=Math.random()*120-60+'px';
+  noBtn.style.top=Math.random()*60-30+'px';
+}
+noBtn.addEventListener("mouseenter",run);
+noBtn.addEventListener("touchstart",run);
+noBtn.addEventListener("click",run);
+</script>
+
+</body>
+</html>
